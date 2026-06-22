@@ -78,10 +78,9 @@ public class CategoryRepository {
                 .setParameter("kw", "%" + keyword.toLowerCase() + "%")
                 .getResultList();
     }
-
-    public int countCategories() {
+    public Long countCategories() {
         return em
-                .createQuery("SELECT COUNT(c.id) FROM Category c", Integer.class)
+                .createQuery("SELECT COUNT(c.id) FROM Category c", Long.class)
                 .getSingleResult();
     }
 
